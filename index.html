@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Template Editor — Pixel-style</title>
+
+<!-- Google Font -->
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+ <!-- Sidebar Toggle Button (Visible only on small screens) -->
+<button class="sidebar-toggle" id="sidebarToggle">
+  <span class="material-symbols-outlined">menu</span>
+</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <!-- Close button inside sidebar for mobile -->
+  <button class="sidebar-close" id="sidebarClose">
+    <span class="material-symbols-outlined">close</span>
+  </button>
+
+  <nav>
+    <div class="logo">
+      <img src="./download.png" alt="">
+    </div>
+    <hr class="divider">
+
+    <div class="nav-item">
+      <span class="material-symbols-outlined">home</span>
+      <span class="nav-label">Dashboard</span>
+    </div>
+
+    <div class="nav-item">
+      <span class="material-symbols-outlined">chat</span>
+      <span class="nav-label">Chats</span>
+    </div>
+
+    <div class="nav-item">
+      <span class="material-symbols-outlined">contacts</span>
+      <span class="nav-label">Contact list</span>
+    </div>
+
+    <div class="nav-item active">
+      <span class="material-symbols-outlined">mail</span>
+      <span class="nav-label">Template</span>
+    </div>
+
+    <div class="nav-item">
+      <span class="material-symbols-outlined">group</span>
+      <span class="nav-label">Manage users</span>
+    </div>
+
+    <div class="nav-item">
+      <span class="material-symbols-outlined">bar_chart</span>
+      <span class="nav-label">Reports</span>
+    </div>
+  </nav>
+
+  <hr class="divider">
+
+  <div class="profile-avatar">
+    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Profile Avatar" />
+  </div>
+</aside>
+
+
+  <div class="main-content">
+    <section class="add-template">
+      <h2 class="add-template-title">Add Template</h2>
+      <hr class="divider">
+
+      <form>
+        <label class="cat">Template Name</label>
+        <input class="input-field" placeholder="Give new template a name" />
+
+        <label class="cat">Category</label>
+        <select class="input-field">
+          <option value="">Choose category</option>
+          <option value="promo">Promotion</option>
+          <option value="alert">Alert</option>
+        </select>
+        
+
+        <label class="cat">Language</label>
+        <input class="input-field" placeholder="Select language(s)" />
+        <div class="language-tag">
+          <span>English <span class="material-symbols-outlined">close</span></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="setup-template">
+      <header class="title-row">
+        <h2>Setup Template</h2>
+        <button class="submit-btn">Submit</button>
+      </header>
+
+      <hr class="divider">
+
+      <!-- Header selection -->
+      <div class="section header-section">
+        <div class="row header-row">
+          <h3 class="header-title">
+            Header <span class="optional-text">(Optional)</span>
+          </h3>
+          <div class="dropdown">
+            <button class="dropdown-btn" id="dropdownToggle">
+              None
+              <span class="material-symbols-outlined">keyboard_arrow_down</span>
+            </button>
+            <div class="dropdown-content" id="dropdownMenu">
+              
+              <label class="dropdown-option">
+                <input type="radio" id="headerType" class="small header-select" name="addNewOption" value="Media">
+                Media
+              </label>
+              <label class="dropdown-option">
+                <input type="radio" class="small header-select" name="addNewOption" value="Text">
+                Text
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="hint header-hint">
+          Add a title or choose which type of media you'll use for this header.
+        </div>
+
+        <!-- Media block -->
+        <div id="mediaBlock" style="display:none; margin-top:12px;">
+          <div class="row">
+            <select id="mediaKind" class="small media-select">
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+              <option value="document">Document</option>
+              <option value="location">Location</option>
+            </select>
+            <div style="flex:1"></div>
+          </div>
+
+          <!-- Image chooser -->
+          <div id="imageChooser" style="margin-top:10px;">
+            <div class="row">
+              <input type="file" id="imageFile" accept="image/*" class="image-input" />
+              <div class="file-meta">
+                <div id="fileName" class="muted-small">No file chosen</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other media -->
+          <div id="otherMediaInfo" style="display:none;margin-top:10px;">
+            <div class="pill">Select a file or provide details for this media type.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="section">
+        <h3 class="body-title">Body</h3>
+        <div class="hint">Enter the text for your message in the language that you've selected.</div>
+        
+        <div class="textarea-wrapper">
+          <div class="textarea-icons">
+            <span class="material-symbols-outlined">format_bold</span>
+            <span class="material-symbols-outlined">format_italic</span>
+            <span class="material-symbols-outlined">code</span>
+            <span class="material-symbols-outlined">sentiment_satisfied</span>
+          </div>
+          <textarea id="bodyText" maxlength="1024" placeholder="Enter text in English"></textarea>
+          <div class="char-counter" id="charCounter">0/1024</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-section">
+        <h3 class="footer-title">Footer</h3>
+        <div class="footer-hint">
+          Add a short line of text to bottom of your message template, if you add the marketing opt-out button, the associated footer will be shown here by default.
+        </div>
+        <div class="footer-input-wrapper">
+          <input type="text" id="footerText" maxlength="64" placeholder="Enter text in English">
+          <div class="char-counter">0/64</div>
+        </div>
+       
+      </div>
+
+      <!-- Buttons -->
+      <div class="section buttons-section">
+        <div class="section-header">
+          <h3>Buttons <span class="muted">(Optional)</span></h3>
+          <div class="hint">
+            Create buttons that let customers respond to your message or take action.
+          </div>
+        </div>
+
+        <div class="add-button">
+          <button id="addBtn">
+            <span class="plus-icon">+</span> Add a button
+          </button>
+        </div>
+
+        <div class="info-line">
+          <span class="material-symbols-outlined info-icon">info</span>
+          <span>If you add more than 1, they appear in a list</span>
+        </div>
+
+        <div id="buttonOptions"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: Template Preview -->
+  <aside class="preview-wrap">
+    <div class="preview">
+      <!-- Header -->
+      <header class="title-row">
+        <h2>Template Preview</h2>
+      </header>
+
+      <hr class="divider">
+
+      <!-- Time -->
+      <div class="time">
+        <span class="material-symbols-outlined">
+          content_copy
+          </span>
+        <span>04:32 pm</span>
+      </div>
+
+      <!-- Image -->
+      <div class="preview-img" id="previewImage">
+        <img id="previewImgEl" src="" alt="Preview Image" style="display:none" />
+        <div id="previewPlaceholder">No header image</div>
+      </div>
+
+      <!-- Title -->
+      <h4 id="previewTitle">Dear User! Plz read this information</h4>
+
+      <!-- Footer -->
+      <p class="foot" id="previewFooter">Subscribe Now</p>
+
+      <!-- Divider -->
+      <div class="line"></div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-list" id="ctaList">
+        <a href="#" class="btn-preview">
+          <span class="icon material-symbols-outlined">share_windows</span>
+          Visit Now
+        </a>
+        <a href="#" class="btn-preview">
+          <span class="icon material-symbols-outlined">call</span>
+          Call Now
+        </a>
+      </div>
+
+      <!-- QR / Chips -->
+      <div class="qr-row" id="qrRow">
+        <div class="qr-chip">Scan QR</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
